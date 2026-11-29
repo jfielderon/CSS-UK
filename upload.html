@@ -6,12 +6,12 @@
   <title>Upload for Review | Corporate Saving Solutions</title>
   <meta name="description" content="Securely prepare documents for a commercial review by Corporate Saving Solutions." />
   <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="brand.css" />
+  <link rel="stylesheet" href="refresh.css" /><link rel="stylesheet" href="logo-fix.css?v=2" /><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body class="upload-page">
   <header class="site-header">
     <a class="brand" href="index.html"><img src="public/css-logo.png" alt="Corporate Saving Solutions" /></a>
-    <nav><a href="what-we-do.html">What we do</a><a href="about.html">About CSS</a><a href="contact.html">Contact</a><a class="btn btn-small" href="index.html">Back to site</a></nav>
+    <nav><a href="services.html">What we do</a><a href="index.html#about">About CSS</a><a href="index.html#contact">Contact</a><a class="btn btn-small" href="index.html">Back to site</a></nav>
   </header>
   <main>
     <section class="upload-hero">
@@ -20,19 +20,9 @@
           <p class="eyebrow">Upload for review</p>
           <h1>Send us what you have.<br><span>We’ll organise the rest.</span></h1>
           <p class="lead">Invoices, contracts, statements, renewal notices and schedules are all useful. There’s no need to sort or rename documents first.</p>
-          <div class="security-note">✓ Files will be securely stored against your company once the CSS back office is connected.</div>
+          <div class="security-note">Online submission is not currently available. Contact CSS to arrange a secure transfer.</div>
         </div>
-        <form class="upload-card" onsubmit="event.preventDefault();document.getElementById('demo-note').hidden=false;">
-          <h2>Company details</h2>
-          <label>Company<input required placeholder="Company name"></label>
-          <div class="form-row"><label>Your name<input required placeholder="Full name"></label><label>Work email<input required type="email" placeholder="name@company.co.uk"></label></div>
-          <label>Telephone<input placeholder="Optional"></label>
-          <label>What would you like us to review?<select><option>Multiple services / general review</option><option>Energy & utilities</option><option>Technology & payments</option><option>Finance & currency</option><option>Property & tax</option><option>Business operations</option></select></label>
-          <label class="file-drop">Add documents<input type="file" multiple><span>Choose files or drag them here</span><small>PDF, Excel, Word and common image formats</small></label>
-          <label>Anything we should know?<textarea rows="4" placeholder="Optional"></textarea></label>
-          <button class="btn" type="submit">Send to CSS</button>
-          <p id="demo-note" class="demo-note" hidden>Upload interface ready. Submission storage will be activated when the new Supabase project is connected.</p>
-        </form>
+        <div class="upload-card"><h2>Arrange a document review</h2><p>Our online upload facility is being connected to CSS Intelligence. Please contact CSS to arrange a secure way to transfer documents. Do not send sensitive documents until an appropriate transfer method has been agreed.</p><a class="btn" href="mailto:info@cssuk.co.uk?subject=Document%20review%20request">Request secure document review</a><p><a href="legal.html">Terms and privacy information</a></p></div>
       </div>
     </section>
   </main>
