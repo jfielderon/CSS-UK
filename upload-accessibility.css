@@ -1,0 +1,29 @@
+/* CSS upload page: readable contrast, compact responsive form. */
+.upload-page .upload-hero{padding:54px 0 72px;background:#f5f6fa;color:#151a2e}
+.upload-page .upload-wrap{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:44px;align-items:start}
+.upload-page .upload-hero h1{font-size:clamp(34px,3.7vw,58px);line-height:1.08;letter-spacing:-.045em;margin:0 0 18px;color:#121c54}
+.upload-page .upload-hero .eyebrow{color:#80611f;margin:0 0 12px}
+.upload-page .upload-hero .lead{color:#454e63!important;font-size:17px;line-height:1.65;margin:0 0 18px;opacity:1!important}
+.upload-page .security-note{margin-top:16px;font-size:14px;line-height:1.55}
+.upload-page .upload-card{padding:24px;border-radius:8px;min-width:0;background:#fff;color:#151a2e}
+#css-intake-form{min-width:0}
+#css-intake-form fieldset{min-width:0;border:0;padding:0 0 14px;margin:0 0 18px;border-bottom:1px solid #dce0e9}
+#css-intake-form legend{font-family:Manrope,Arial,sans-serif;font-size:19px;font-weight:800;color:#121c54;margin-bottom:12px;padding:0}
+#css-intake-form p{font-size:14px;line-height:1.55;color:#454e63}
+#css-intake-form label{font-size:14px;line-height:1.45;margin-bottom:12px;color:#151a2e}
+#css-intake-form input:not([type=checkbox]),#css-intake-form textarea{min-width:0;max-width:100%;font-size:16px;padding:11px 12px;margin-top:6px}
+#css-intake-form input[type=checkbox]{display:inline-block;width:18px;height:18px;margin:0 9px 0 0;padding:0;vertical-align:middle;accent-color:#121c54;flex-shrink:0}
+#css-intake-form label:has(input[type=checkbox]){display:flex;align-items:flex-start;gap:8px;font-weight:500}
+#css-intake-form label:has(input[type=checkbox]) input{margin-top:2px;margin-right:0}
+#css-intake-form .css-intake-consent{display:block!important}
+#css-intake-form .css-intake-consent a{color:#121c54;text-decoration:underline;font-weight:700}
+#css-intake-form button[type=submit]{background:#121c54;border:1px solid #121c54;border-radius:5px;color:#fff;padding:14px 18px;min-height:48px;width:100%;font:700 16px Manrope,Arial,sans-serif;cursor:pointer}
+#css-intake-form button:disabled{opacity:.65;cursor:wait}
+#css-intake-form :focus-visible{outline:3px solid #987329;outline-offset:3px}
+#css-intake-progress{width:100%;accent-color:#121c54}
+#css-intake-status{padding:12px;border-radius:4px;background:#edf0f8;color:#121c54;font-weight:600;overflow-wrap:anywhere}
+#css-intake-status[data-kind=error]{background:#fff1f0;color:#8b211c}
+#css-intake-status[data-kind=success]{background:#edf7ef;color:#20582c}
+#css-intake-status[hidden],#css-intake-progress[hidden]{display:none}
+@media(max-width:900px){.upload-page .upload-wrap{grid-template-columns:minmax(0,1fr);gap:24px}.upload-page .upload-hero{padding:34px 0 48px}}
+@media(max-width:600px){.upload-page .upload-hero{padding:24px 0 40px}.upload-page .upload-hero h1{font-size:clamp(30px,8vw,40px);margin-bottom:12px}.upload-page .upload-hero .lead{font-size:16px;line-height:1.55;margin-bottom:12px}.upload-page .security-note{margin-top:12px}.upload-page .upload-wrap{gap:20px}.upload-page .upload-card{padding:18px 16px}}
