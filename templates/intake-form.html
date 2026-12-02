@@ -1,0 +1,56 @@
+<form id="css-intake-form"
+      data-endpoint="https://css-intelligence.vercel.app/api/intake"
+      data-turnstile-sitekey="%%CSS_TURNSTILE_SITE_KEY%%"
+      method="post"
+      enctype="multipart/form-data"
+>
+
+  <fieldset>
+    <legend>Your details</legend>
+    <label>Your name <input name="contact_name" autocomplete="name" maxlength="120" required></label>
+    <label>Email <input name="contact_email" type="email" autocomplete="email" maxlength="254" required></label>
+    <label>Telephone (optional) <input name="contact_phone" type="tel" autocomplete="tel" maxlength="40"></label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Your business</legend>
+    <label>Business or trading name <input name="company_name" maxlength="160" required></label>
+    <label>Company number (optional) <input name="company_number" maxlength="20"></label>
+    <label>Trading name if different (optional) <input name="trading_name" maxlength="160"></label>
+    <label>Number of sites (optional) <input name="sites_count" type="number" min="1" max="500"></label>
+
+    <p>Which services would you like reviewed? (optional)</p>
+    <label><input type="checkbox" name="services" value="electricity"> Electricity</label>
+    <label><input type="checkbox" name="services" value="gas"> Gas</label>
+    <label><input type="checkbox" name="services" value="water"> Water</label>
+    <label><input type="checkbox" name="services" value="waste"> Waste</label>
+    <label><input type="checkbox" name="services" value="telecoms"> Telecoms</label>
+    <label><input type="checkbox" name="services" value="cards"> Card processing</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Documents (optional)</legend>
+    <p>You can send an enquiry without documents. If you upload, add up to 3 PDF, JPEG or PNG files of 4 MB each, up to 4.2 MB in total. Do not upload passwords or bank details.</p>
+    <input name="files" type="file" accept="application/pdf,image/jpeg,image/png" multiple>
+    <label>Anything we should know? (optional) <textarea name="message" maxlength="2000"></textarea></label>
+  </fieldset>
+
+  <label class="css-intake-consent">
+    <input name="consent" type="checkbox" required>
+    I have read the <a href="/privacy.html">privacy notice</a> and I agree to CSS reviewing my enquiry.
+  </label>
+
+  <input type="hidden" name="privacy_version" value="css-intake-privacy-v1">
+
+  <!-- Honeypot: hidden from humans; never autofill -->
+  <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden">
+    <label>Website <input name="website" tabindex="-1" autocomplete="off"></label>
+  </div>
+
+  <div id="css-turnstile-widget"></div>
+  <progress id="css-intake-progress" max="100" value="0" hidden></progress>
+  <p id="css-intake-status" role="status" aria-live="polite" hidden></p>
+  <button type="submit">Send enquiry</button>
+</form>
+
+<script src="/upload-intake.js" defer></script>
