@@ -41,6 +41,23 @@
   var turnstileToken = ''
   var waitingForToken = false
   var inFlight = false
+  var verificationTimer = null
+
+  function releaseVerification(message) {
+    if (verificationTimer !== null) window.clearTimeout(verificationTimer)
+    verificationTimer = null
+    waitingForToken = false
+    turnstileToken = ''
+    if (submit) submit.disabled = false
+    if (message) setStatus(message, 'error')
+  }
+
+  function resetVerification() {
+    turnstileToken = ''
+    if (window.turnstile && widgetId !== null) {
+      try { window.turnstile.reset(widgetId) } catch (error) { /* retry will verify again */ }
+    }
+  }
 
   function setStatus(message, kind) {
     if (!status) return
@@ -141,19 +158,22 @@
         execution: 'execute',
         action: 'css_public_intake',
         callback: function (token) {
-          turnstileToken = token || ''
-          if (waitingForToken) {
-            waitingForToken = false
-            void send()
-          }
+          if (!waitingForToken || !token) return
+          if (verificationTimer !== null) window.clearTimeout(verificationTimer)
+          verificationTimer = null
+          waitingForToken = false
+          turnstileToken = token
+          void send()
         },
         'error-callback': function () {
-          waitingForToken = false
-          setStatus('Verification could not be completed. Please retry.', 'error')
-          if (submit) submit.disabled = false
+          releaseVerification('Verification could not be completed. Please retry.')
         },
         'expired-callback': function () {
-          turnstileToken = ''
+          if (waitingForToken) releaseVerification('Verification expired. Please retry.')
+          else turnstileToken = ''
+        },
+        'timeout-callback': function () {
+          releaseVerification('Verification timed out. Please retry.')
         },
       })
     }
@@ -223,6 +243,7 @@
     var xhr = new XMLHttpRequest()
     xhr.open('POST', endpoint, true)
     xhr.withCredentials = false
+    xhr.timeout = 60000
     xhr.setRequestHeader('Idempotency-Key', idempotencyKey())
 
     xhr.upload.onprogress = function (event) {
@@ -231,8 +252,9 @@
       }
     }
 
-    xhr.onerror = function () {
+    function transportFailure() {
       inFlight = false
+      resetVerification()
       if (submit) {
         submit.disabled = false
         submit.removeAttribute('aria-busy')
@@ -244,6 +266,10 @@
       )
     }
 
+    xhr.onerror = transportFailure
+    xhr.ontimeout = transportFailure
+    xhr.onabort = transportFailure
+
     xhr.onload = function () {
       inFlight = false
       if (submit) {
@@ -252,6 +278,7 @@
       }
       setProgress(null)
 
+      resetVerification()
       var payload = parseResponse(xhr)
 
       if (xhr.status >= 200 && xhr.status < 300 && payload.status === 'received' && payload.reference) {
@@ -291,7 +318,6 @@
     try {
       var body = buildFormData(files())
       turnstileToken = ''
-      window.turnstile.reset(widgetId)
       xhr.send(body)
     } catch (error) {
       inFlight = false
@@ -300,6 +326,7 @@
         submit.removeAttribute('aria-busy')
       }
       setProgress(null)
+      resetVerification()
       setStatus('The enquiry could not be sent. Please retry.', 'error')
     }
   }
@@ -316,17 +343,22 @@
     }
 
     if (!turnstileToken) {
-      if (!widgetId || !window.turnstile) {
+      if (widgetId === null || !window.turnstile) {
         setStatus('Verification is still loading. Please retry in a moment.', 'error')
         return
       }
       waitingForToken = true
       turnstileToken = ''
+      if (submit) submit.disabled = true
+      setStatus('Verifying your enquiry…', 'info')
+      verificationTimer = window.setTimeout(function () {
+        releaseVerification('Verification timed out. Please retry.')
+        resetVerification()
+      }, 30000)
       try {
         window.turnstile.execute(widgetId)
       } catch (error) {
-        waitingForToken = false
-        setStatus('Verification could not be started. Please retry.', 'error')
+        releaseVerification('Verification could not be started. Please retry.')
       }
       return
     }
